@@ -17,7 +17,6 @@ void UIccEmotionAnimDealer::BeginPlay()
 	Super::BeginPlay();
 
 	Init();
-	
 }
 
 
@@ -35,6 +34,8 @@ void UIccEmotionAnimDealer::Init()
 		DebugHelper::LogMessage(5, FColor::Orange, 
 			"Emotion Animation instance configured correctly");
 	}
+	
+	DeltaBlending = 15.0f;
 }
 
 // Called every frame
@@ -43,6 +44,41 @@ void UIccEmotionAnimDealer::TickComponent(float DeltaTime, ELevelTick TickType,
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	// ...
+	if (!AnimationInstance) return;
+	
+	if (AnimationInstance->bPreEngage)
+	{
+		AnimationInstance->PreEngageBlending += DeltaTime * DeltaBlending;
+		
+		if (AnimationInstance->PreEngageBlending >= 1.f)
+		{
+			AnimationInstance->PreEngageBlending = 1.0f;
+		}
+	}
 }
+
+void UIccEmotionAnimDealer::Idle()
+{
+	if (!AnimationInstance) return;
+	AnimationInstance->bPreEngage = false;
+	AnimationInstance->PreEngageBlending = 0.0f;
+	AnimationInstance->bIsAttacking = false;
+	AnimationInstance->bEngage = false;
+}
+
+void UIccEmotionAnimDealer::PlayPreEngage()
+{
+	if (!AnimationInstance) return;
+	AnimationInstance->bPreEngage = true;
+}
+
+void UIccEmotionAnimDealer::PlayEngage()
+{
+	if (!AnimationInstance) return;
+	AnimationInstance->bPreEngage = false;
+	AnimationInstance->PreEngageBlending = 0.0f;
+	AnimationInstance->bEngage = true;
+	AnimationInstance->bIsAttacking = true;
+}
+
 

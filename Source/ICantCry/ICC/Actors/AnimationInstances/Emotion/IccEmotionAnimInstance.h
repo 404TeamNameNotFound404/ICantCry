@@ -15,6 +15,14 @@ class ICANTCRY_API UIccEmotionAnimInstance : public UAnimInstance
 	GENERATED_BODY()
 	
 public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(DisplayName = "PreEngage?"))
+	bool bPreEngage;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(DisplayName = "PreEngageBlending"))
+	float PreEngageBlending;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(DisplayName = "Engage"))
+	bool bEngage;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(DisplayName = "isAttacking?"))
 	bool bIsAttacking;

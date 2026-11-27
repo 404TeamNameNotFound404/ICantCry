@@ -184,6 +184,7 @@ void UUBTTask_DefaultAtk::StartAttackMinigame(AMob* Current, AICC_Player* Target
 	GetWorld()->GetTimerManager().SetTimer(Delay1, [this, Controller, Request, Target, Current]
 	{
 		const EPathFollowingRequestResult::Type Result = Controller->MoveTo(Request);
+		Current->GetAnimationDealer()->PlayPreEngage();
 		Controller->SetFocus(Target, EAIFocusPriority::Gameplay);
 
 		if (Result == EPathFollowingRequestResult::Failed)
