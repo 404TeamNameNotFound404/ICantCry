@@ -39,7 +39,9 @@ void ABattleHandler::BeginPlay()
 	checkf(PlayerController, TEXT("PlayerController is null at ABattleHandler::BeginPlay"));
 
 	PC = Cast<AICC_PlayerController>(GetWorld()->GetFirstPlayerController());
-
+	
+	UiTutorial = CreateWidget<UIccUiTutorial>(GetWorld(), TutorialUiSubclass, TEXT("UiTutorial"));
+	UiTutorial->AddToViewport(2);
 }
 
 // Called every frame
@@ -301,6 +303,12 @@ USoundBase* ABattleHandler::GetFleeSfx()
 USoundBase* ABattleHandler::GetHealSfx()
 {
 	return HealSfx;
+}
+
+void ABattleHandler::DisplayTutorialApDesc()
+{
+	if (!UiTutorial) return;
+	UiTutorial->DisplayApHighlights();
 }
 
 

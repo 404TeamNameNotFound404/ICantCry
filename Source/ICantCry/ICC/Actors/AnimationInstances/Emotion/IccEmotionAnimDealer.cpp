@@ -70,6 +70,12 @@ void UIccEmotionAnimDealer::PlayPreEngage()
 {
 	if (!AnimationInstance) return;
 	AnimationInstance->bPreEngage = true;
+	
+	if (const UAnimMontage* ActiveMontage = AnimationInstance->GetCurrentActiveMontage())
+	{
+		DebugHelper::LogMessage(10, FColor::Purple, "Evviva sono entrato");
+		AnimationInstance->Montage_SetPlayRate(ActiveMontage, Owner->GetBattleData()->PreEngagePlaybackSpeedForSadness);
+	}
 }
 
 void UIccEmotionAnimDealer::PlayEngage()
@@ -79,6 +85,12 @@ void UIccEmotionAnimDealer::PlayEngage()
 	AnimationInstance->PreEngageBlending = 0.0f;
 	AnimationInstance->bEngage = true;
 	AnimationInstance->bIsAttacking = true;
+	
+	if (const UAnimMontage* ActiveMontage = AnimationInstance->GetCurrentActiveMontage())
+	{
+		DebugHelper::LogMessage(10, FColor::Purple, "Evviva sono entrato");
+		AnimationInstance->Montage_SetPlayRate(ActiveMontage, Owner->GetBattleData()->EngagePlaybackSpeedForSadness);
+	}
 }
 
 

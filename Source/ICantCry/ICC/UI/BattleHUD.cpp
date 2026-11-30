@@ -1440,6 +1440,11 @@ void UBattleHUD::UpdateBulletInfo(UBulletData* BulletData)
 
 void UBattleHUD::ConfirmBulletSelection() // this is for the confirm button  
 {
+	if (GetBattleHandler()->bEnableTutorial)
+	{
+		GetBattleHandler()->DisplayTutorialApDesc();
+	}
+	
 	BackBtn->SetVisibility(ESlateVisibility::Hidden);
 	CanvasAmmoSelection->SetVisibility(ESlateVisibility::Hidden);
 	ConfirmButton->SetVisibility(ESlateVisibility::Hidden);

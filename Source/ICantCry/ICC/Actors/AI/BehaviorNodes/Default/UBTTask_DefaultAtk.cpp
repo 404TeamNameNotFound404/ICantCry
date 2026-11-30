@@ -180,25 +180,30 @@ void UUBTTask_DefaultAtk::StartAttackMinigame(AMob* Current, AICC_Player* Target
 	FTimerHandle Delay1;
 	Target->GetBattleHUD()->CTR->SetVisibility(ESlateVisibility::Visible);
 	Target->GetBattleHUD()->DecisionDisplayer->SetDecisionText(FText::FromString(""));
+	Current->GetAnimationDealer()->PlayPreEngage();
 
 	GetWorld()->GetTimerManager().SetTimer(Delay1, [this, Controller, Request, Target, Current]
 	{
-		const EPathFollowingRequestResult::Type Result = Controller->MoveTo(Request);
-		Current->GetAnimationDealer()->PlayPreEngage();
-		Controller->SetFocus(Target, EAIFocusPriority::Gameplay);
-
-		if (Result == EPathFollowingRequestResult::Failed)
+		if (Current->GetMobType() != EMobType::MobSadness)
 		{
-			DebugHelper::LogMessage(10, FColor::White,
-			                        "AI Move Failed Immediately! Check collision or NavMesh connection.");
-		}
-		else if (Result == EPathFollowingRequestResult::AlreadyAtGoal)
-		{
-			DebugHelper::LogMessage(10, FColor::White, "AI thinks it is already at the target!");
-			Controller->ClearFocus(EAIFocusPriority::Gameplay);
-		}
+			const EPathFollowingRequestResult::Type Result = Controller->MoveTo(Request);
+		
+			Controller->SetFocus(Target, EAIFocusPriority::Gameplay);
 
-		Current->GetAIMemory().AttackLocation = Current->GetActorLocation();
+			if (Result == EPathFollowingRequestResult::Failed)
+			{
+				DebugHelper::LogMessage(10, FColor::White,
+										"AI Move Failed Immediately! Check collision or NavMesh connection.");
+			}
+			else if (Result == EPathFollowingRequestResult::AlreadyAtGoal)
+			{
+				DebugHelper::LogMessage(10, FColor::White, "AI thinks it is already at the target!");
+				Controller->ClearFocus(EAIFocusPriority::Gameplay);
+			}
+
+			Current->GetAIMemory().AttackLocation = Current->GetActorLocation();
+		}
+		
 		Target->GetBattleHUD()->DecisionDisplayer->Hide();
 		Target->GetBattleHUD()->CTR->SetVisibility(ESlateVisibility::Hidden);
 		DebugHelper::AddMessageToLog("[Behavior Tree]: " + Current->GetEmotionName() + " is attacking");
@@ -388,6 +393,7 @@ void UUBTTask_DefaultAtk::OnMinigameEndedCallback()
 	CurrentMob->SetIsBuffedAtk(false);
 	BlackBoard->SetValueAsInt("Id", CurrentMob->GetTreeId());
 	BlackBoard->SetValueAsBool("IsBuffed?", CurrentMob->GetIsIsBuffedAtk());
+	CurrentMob->GetAnimationDealer()->PlayEngage();
 	
 	FinishLatentTask(*TreeComp, EBTNodeResult::Succeeded);
 }

@@ -71,4 +71,18 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Misc")
 	float MinigameCtvDelayAI = 1.f;
+	
+	// Animation sequences 
+
+	/**
+	 * Pre engage playback: Transition between idle and attack
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Animation Playback")
+	float PreEngagePlaybackSpeedForSadness = 2.5;
+
+	/**
+	 * Attack playback speed
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Animation Playback")
+	float EngagePlaybackSpeedForSadness = 2.5;
 };
