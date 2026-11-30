@@ -6,6 +6,7 @@
 #include "ICantCry/ICC/Mechanics/UI/BattleNotifiers/BattleInfo.h"
 #include "ICantCry/ICC/Managers/EnemySpawnManager.h"
 #include "ICantCry/ICC/Mechanics/Debugger/IccBattleDebugger.h"
+#include "ICantCry/ICC/Mechanics/UI/Tutorials/IccUiTutorial.h"
 #include "BattleHandler.generated.h"
 
 UCLASS(Blueprintable)
@@ -55,6 +56,11 @@ public:
 	USoundBase* GetEmotionAttackSfx();
 	USoundBase* GetFleeSfx();
 	USoundBase* GetHealSfx();
+	
+	void DisplayTutorialApDesc();
+	
+	UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category="Tutorial")
+	bool bEnableTutorial = false;
 
 private:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (AllowPrivateAccess = "true"))
@@ -151,6 +157,12 @@ private:
 	FVector StartVfxShootLocation;
 	
 	UPROPERTY() FTimerHandle BeamTimer;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Tutorial", meta=(AllowPrivateAccess="true"))
+	TSubclassOf<UIccUiTutorial> TutorialUiSubclass;
+	
+	UPROPERTY()
+	UIccUiTutorial* UiTutorial;
 	
 	void UpdateMuzzleFlashPosition(const FVector& Location);
 };
