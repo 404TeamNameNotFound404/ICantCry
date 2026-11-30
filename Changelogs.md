@@ -187,6 +187,11 @@ Si attuava una sorta di ping pong velocissimo in cui te entravi pero toccava sub
 4. ho fixato robe minori estetiche 
 
 
+# 30/11/26
+1. Aggiunto velocita animazioni e aggiunta animazione attacco quando si sbaglia il minigame
+2. Sadness ora non si muove durante la fase di attacco
+3. Aggiunto *EnableTutorial* su *BattleHandler* che potete modificare per abilitare le schermate del tutorial. Per ora il tutorial è fermo alla descrizione degli ap.
+
 # Bugs Gravi
 1. ~~Se il retry button sostanzialmente funziona solo a me è un problema e rischia di rompere tutto~~
 
