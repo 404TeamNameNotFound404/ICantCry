@@ -25,6 +25,9 @@ protected:
 	UIccEmotionAnimInstance* AnimationInstance;
 	
 	UPROPERTY()
+	float DeltaBlending = 1.0f;
+	
+	UPROPERTY()
 	AMob* Owner;
 	
 private:
@@ -33,4 +36,8 @@ private:
 public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
+	
+	void Idle();
+	void PlayPreEngage();
+	void PlayEngage();
 };

@@ -61,50 +61,58 @@ EMinigameThreshold UDefenceMinigame::CheckBar()
 void UDefenceMinigame::HandleScore()
 {
 	const EMinigameThreshold Result = CheckBar();
-	const AMob* Current = Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion();
+	AMob* Current = Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion();
 	
 	switch (Result)
 	{
 	case EMinigameThreshold::Bad:
-		DebugHelper::LogMessage(3, FColor::FromHex("640D5F"), "33% damage reduction");
-		DebugHelper::AddMessageToLog("[Defence Minigame]: 33% damage reduction");
-		Instance->GetRuntimeStats().MinigameModifier = 0.66f; // previously 0.70
-		Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
-		if (Current->GetBattleHandler()->GetEmotionAttackSfx())
 		{
-			UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
-		}
-		break;
+			DebugHelper::LogMessage(3, FColor::FromHex("640D5F"), "33% damage reduction");
+			DebugHelper::AddMessageToLog("[Defence Minigame]: 33% damage reduction");
+			Instance->GetRuntimeStats().MinigameModifier = 0.66f; // previously 0.70
+			Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
+			if (Current->GetBattleHandler()->GetEmotionAttackSfx())
+			{
+				UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
+			}
+			Current->GetAnimationDealer()->PlayEngage();
+		}break;
 	case EMinigameThreshold::Good:
-		DebugHelper::LogMessage(3, FColor::FromHex("D91656"), "66% reduction");
-		DebugHelper::AddMessageToLog("[Defence Minigame]: 66% damage reduction");
-		Instance->GetRuntimeStats().MinigameModifier = 0.33f;
-		Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
-		if (Current->GetBattleHandler()->GetEmotionAttackSfx())
 		{
-			UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
-		}
-		break;
+			DebugHelper::LogMessage(3, FColor::FromHex("D91656"), "66% reduction");
+			DebugHelper::AddMessageToLog("[Defence Minigame]: 66% damage reduction");
+			Instance->GetRuntimeStats().MinigameModifier = 0.33f;
+			Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
+			if (Current->GetBattleHandler()->GetEmotionAttackSfx())
+			{
+				UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
+			}
+			Current->GetAnimationDealer()->PlayEngage();
+		}break;
 	case EMinigameThreshold::Perfect:
-		DebugHelper::LogMessage(3, FColor::FromHex("EB5B00"), "Perfect parry");
-		DebugHelper::AddMessageToLog("[Defence Minigame]: Perfect parry");
-		Instance->GetRuntimeStats().MinigameModifier = 0.0f;
-		Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
-		if (Current->GetBattleHandler()->GetEmotionAttackSfx())
 		{
-			UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
-		}
-		break;
+			DebugHelper::LogMessage(3, FColor::FromHex("EB5B00"), "Perfect parry");
+			DebugHelper::AddMessageToLog("[Defence Minigame]: Perfect parry");
+			Instance->GetRuntimeStats().MinigameModifier = 0.0f;
+			Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
+			if (Current->GetBattleHandler()->GetEmotionAttackSfx())
+			{
+				UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
+			}
+			Current->GetAnimationDealer()->PlayEngage();
+		}break;
 	default:
-		DebugHelper::LogError("You suck! miss");
-		DebugHelper::AddMessageToLog("[Defence Minigame]: You suck! miss");
-		Instance->GetRuntimeStats().MinigameModifier = 1.0f;
-		Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
-		if (Current->GetBattleHandler()->GetEmotionAttackSfx())
 		{
-			UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
-		}
-		break;
+			DebugHelper::LogError("You suck! miss");
+			DebugHelper::AddMessageToLog("[Defence Minigame]: You suck! miss");
+			Instance->GetRuntimeStats().MinigameModifier = 1.0f;
+			Instance->GetCurrentPlayer()->GetBattleHUD()->GetCurrentPlayingEmotion()->InflictDamage();
+			if (Current->GetBattleHandler()->GetEmotionAttackSfx())
+			{
+				UGameplayStatics::PlaySound2D(this, Current->GetBattleHandler()->GetEmotionAttackSfx());
+			}
+			Current->GetAnimationDealer()->PlayEngage();
+		}break;
 	}
 }
 

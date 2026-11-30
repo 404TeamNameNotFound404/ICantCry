@@ -178,6 +178,14 @@ Si attuava una sorta di ping pong velocissimo in cui te entravi pero toccava sub
 
 3. Aggiunti due parametri *MinigameCtvDelayPlayer* e *MinigameCtvDelayAI* dentro il data asset **BattleData** che trovate dentro */ICC/BluePrints/Core/Battle* cosi da poter modificare il tempo di durata del ctv , sia chiaro che da design il *MinigameCtvDelayAI* vale per tutti i minigame quindi non è possibile avere dei delay differenti in base al tipo di minigame lanciato. 
 
+## Merge in mezzo e fix vari
+
+# 27/11/26
+1. Inserito sadness con la sua animation blueprint
+2. aggiunto le transizioni via codice, ora riguardo le transizioni, posso tranquillamente aggiungere piu velocita di movimento verso il player in base al tipo di emozione , mi manca la death da implementare ma quella la farò piu in la
+3. Ho fixato la animation blueprint di anger che faceva crashare il mondo intero perche semplicemente non era una animation blueprint di default non la mia custom
+4. ho fixato robe minori estetiche 
+
 
 # Bugs Gravi
 1. ~~Se il retry button sostanzialmente funziona solo a me è un problema e rischia di rompere tutto~~
