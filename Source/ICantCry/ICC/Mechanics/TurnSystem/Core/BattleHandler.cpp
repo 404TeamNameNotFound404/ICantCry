@@ -41,7 +41,7 @@ void ABattleHandler::BeginPlay()
 	PC = Cast<AICC_PlayerController>(GetWorld()->GetFirstPlayerController());
 	
 	UiTutorial = CreateWidget<UIccUiTutorial>(GetWorld(), TutorialUiSubclass, TEXT("UiTutorial"));
-	UiTutorial->AddToViewport(2);
+	//UiTutorial->AddToViewport(2);
 }
 
 // Called every frame
